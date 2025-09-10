@@ -1,0 +1,369 @@
+===========================================
+PROPERTY THEME - ACF FIELDS GUIDE
+===========================================
+
+REQUIRED: Install "Advanced Custom Fields (ACF)" plugin first!
+
+===========================================
+PART 1: ACF OPTIONS PAGES (Global Settings)
+===========================================
+
+FIELD GROUP NAME: "Theme Options"
+LOCATION RULES: Options Page equals Options
+
+1. FIELD NAME: header_logo
+   TYPE: Image
+   FILE: header.php
+   LINE: 35
+   CODE: get_field('header_logo', 'option')
+
+2. FIELD NAME: section_logo
+   TYPE: Image  
+   FILE: front-page.php, page-contact-us.php, footer.php
+   LINES: 35, 196, 74, 19
+   CODE: get_field('section_logo', 'option')
+
+3. FIELD NAME: contact_email
+   TYPE: Email
+   FILE: page-contact-us.php
+   LINE: 88
+   CODE: get_field('contact_email', 'option') ?: 'info@homelite.come'
+
+4. FIELD NAME: contact_phone
+   TYPE: Text
+   FILE: page-contact-us.php  
+   LINE: 92
+   CODE: get_field('contact_phone', 'option') ?: '012 XXX XXXX'
+
+5. FIELD NAME: contact_address
+   TYPE: Textarea
+   FILE: page-contact-us.php
+   LINE: 96
+   CODE: get_field('contact_address', 'option') ?: 'King Fahd Road, Al Olaya District, Riyadh 12212'
+
+===========================================
+PART 2: FRONT PAGE FIELDS
+===========================================
+
+FIELD GROUP NAME: "Homepage Settings"
+LOCATION RULES: Page Template equals Front Page
+
+===========================================
+HERO SECTION FIELDS
+===========================================
+
+6. FIELD NAME: hero_background
+   TYPE: Image
+   FILE: front-page.php
+   LINE: 16
+   CODE: get_field('hero_background', 'option')['url']
+
+7. FIELD NAME: hero_title
+   TYPE: Text
+   FILE: front-page.php
+   LINE: 20
+   CODE: get_field('hero_title', 'option') ?: 'Premium Properties'
+
+8. FIELD NAME: hero_subtitle
+   TYPE: Textarea
+   FILE: front-page.php
+   LINE: 21
+   CODE: get_field('hero_subtitle', 'option') ?: 'Discover your dream home with Homelite Properties'
+
+===========================================
+ABOUT SECTION FIELDS
+===========================================
+
+9. FIELD NAME: about_description
+   TYPE: Textarea
+   FILE: front-page.php
+   LINE: 40
+   CODE: get_field('about_description', 'option') ?: 'Homelite is a real estate brand...'
+
+===========================================
+STATISTICS SECTION FIELDS
+===========================================
+
+10. FIELD NAME: stats_projects
+    TYPE: Number
+    FILE: front-page.php
+    LINE: 50
+    CODE: get_field('stats_projects', 'option') ?: '128'
+
+11. FIELD NAME: stats_years
+    TYPE: Number
+    FILE: front-page.php
+    LINE: 54
+    CODE: get_field('stats_years', 'option') ?: '10'
+
+12. FIELD NAME: stats_units
+    TYPE: Number
+    FILE: front-page.php
+    LINE: 58
+    CODE: get_field('stats_units', 'option') ?: '500'
+
+===========================================
+PARTNERS SECTION FIELDS
+===========================================
+
+13. FIELD NAME: partner_logos
+    TYPE: Repeater
+    FILE: front-page.php
+    LINES: 67-80
+    SUB-FIELDS:
+    - partner_logo (Image)
+    CODE: <?php $partner_logos = get_field('partner_logos', 'option'); ?>
+
+===========================================
+PROPERTIES SECTION FIELDS
+===========================================
+
+14. FIELD NAME: properties_description
+    TYPE: Textarea
+    FILE: front-page.php
+    LINE: 114
+    CODE: get_field('properties_description', 'option') ?: 'Each of these developments represents...'
+
+===========================================
+AL REMAL PROPERTY SECTION FIELDS
+===========================================
+
+15. FIELD NAME: al_remal_location
+    TYPE: Text
+    FILE: front-page.php
+    LINE: 126
+    CODE: get_field('al_remal_location', 'option') ?: 'Al Binal, Riyadh 135'
+
+16. FIELD NAME: al_remal_title
+    TYPE: Text
+    FILE: front-page.php
+    LINE: 129
+    CODE: get_field('al_remal_title', 'option') ?: 'Al Remal'
+
+17. FIELD NAME: al_remal_description
+    TYPE: Textarea
+    FILE: front-page.php
+    LINE: 136
+    CODE: get_field('al_remal_description', 'option') ?: 'The Vanguard of Lifestyle presents...'
+
+18. FIELD NAME: al_remal_link
+    TYPE: URL
+    FILE: front-page.php
+    LINES: 139, 142
+    CODE: get_field('al_remal_link', 'option') ?: '#'
+
+19. FIELD NAME: al_remal_image
+    TYPE: Image
+    FILE: front-page.php
+    LINES: 149-150
+    CODE: get_field('al_remal_image', 'option')
+
+===========================================
+FEATURED PROPERTY SECTION
+===========================================
+
+20. FIELD NAME: featured_property
+    TYPE: Post Object (Properties Post Type)
+    FILE: front-page.php
+    LINE: 162
+    CODE: get_field('featured_property', 'option')
+
+===========================================
+PROPERTY CARDS SECTION (Address Cards Grid)
+===========================================
+
+21. FIELD NAME: property_cards
+    TYPE: Repeater
+    FILE: front-page.php
+    LINES: 217-230
+    SUB-FIELDS:
+    - card_title (Text) - Line 226
+    - card_description (Text) - Line 227
+    - card_image (Image) - Line 220
+    CODE: <?php $property_cards = get_field('property_cards', 'option'); ?>
+
+===========================================
+PART 3: PROPERTIES POST TYPE FIELDS
+===========================================
+
+FIELD GROUP NAME: "Property Settings"
+LOCATION RULES: Post Type equals Properties
+
+22. FIELD NAME: property_location_text
+    TYPE: Text
+    FILE: front-page.php
+    LINE: 169
+    CODE: get_field('property_location_text', $featured_property->ID) ?: 'Al Binal, Riyadh 135'
+
+23. FIELD NAME: bedrooms
+    TYPE: Number
+    FILE: front-page.php
+    LINES: 173-174
+    CODE: get_field('bedrooms', $featured_property->ID)
+
+24. FIELD NAME: property_gallery
+    TYPE: Gallery
+    USAGE: Property images for slideshow/gallery
+
+25. FIELD NAME: property_price
+    TYPE: Number
+    USAGE: Property price display
+
+26. FIELD NAME: property_size
+    TYPE: Text
+    USAGE: Property size (e.g., "2500 sqft")
+
+27. FIELD NAME: property_type
+    TYPE: Select
+    CHOICES: Villa, Apartment, Townhouse, Commercial
+    USAGE: Property category
+
+===========================================
+HOW TO SETUP - STEP BY STEP
+===========================================
+
+🔧 THEME OPTIONS SETUP:
+1. Go to Dashboard → Custom Fields → Field Groups
+2. Click "Add New"
+3. Field Group Name: "Theme Options"
+4. Add all Option fields (1-5, 13, 21 from above)
+5. Location Rules: Options Page = Options
+6. Publish
+
+🔧 HOMEPAGE FIELDS SETUP:
+1. Create new Field Group: "Homepage Settings"
+2. Add all Homepage fields (6-21 from above)
+3. Location Rules: Page Template = Front Page
+4. Publish
+
+🔧 PROPERTY FIELDS SETUP:
+1. Create new Field Group: "Property Settings"  
+2. Add all Property fields (22-27 from above)
+3. Location Rules: Post Type = Properties
+4. Publish
+
+===========================================
+WHERE TO EDIT CONTENT
+===========================================
+
+📍 GLOBAL SETTINGS (Header, Contact info, etc.):
+Dashboard → Custom Fields → Options
+
+📍 HOMEPAGE CONTENT (Hero, About, Statistics, etc.):
+Dashboard → Pages → Edit Front Page → Homepage Settings
+
+📍 INDIVIDUAL PROPERTIES:
+Dashboard → Properties → Add New/Edit Property
+
+📍 PROPERTY CARDS (Address Cards Grid):
+Dashboard → Custom Fields → Options → Property Cards
+
+===========================================
+FIELD TYPES SUMMARY
+===========================================
+
+TEXT FIELDS:
+- hero_title, al_remal_title, al_remal_location
+- contact_phone, property_location_text, property_size
+
+TEXTAREA FIELDS:
+- hero_subtitle, about_description, al_remal_description
+- properties_description, contact_address
+
+NUMBER FIELDS:
+- stats_projects, stats_years, stats_units
+- bedrooms, property_price
+
+IMAGE FIELDS:
+- header_logo, section_logo, hero_background
+- al_remal_image, property_gallery
+
+URL FIELDS:
+- al_remal_link
+
+EMAIL FIELDS:
+- contact_email
+
+REPEATER FIELDS:
+- partner_logos (sub-field: partner_logo)
+- property_cards (sub-fields: card_title, card_description, card_image)
+
+POST OBJECT FIELDS:
+- featured_property (links to Properties post type)
+
+SELECT FIELDS:
+- property_type (dropdown with property categories)
+
+===========================================
+QUICK ACCESS DASHBOARD LOCATIONS
+===========================================
+
+📊 HOMEPAGE CONTENT:
+Dashboard → Pages → Front Page → Edit
+
+🏢 MANAGE PROPERTIES:
+Dashboard → Properties → All Properties
+
+📞 CONTACT INFORMATION:
+Dashboard → Custom Fields → Options
+
+🖼️ UPLOAD IMAGES:
+Dashboard → Media → Add New
+
+🎨 PROPERTY CARDS:
+Dashboard → Custom Fields → Options → Property Cards
+
+📈 SITE STATISTICS:
+Dashboard → Custom Fields → Options → Statistics
+
+===========================================
+TROUBLESHOOTING
+===========================================
+
+❌ FIELDS NOT SHOWING?
+- Check ACF plugin is activated
+- Verify field group location rules
+- Clear cache if using caching plugin
+
+❌ IMAGES NOT DISPLAYING?
+- Check image return format (Array recommended)
+- Verify images exist in Media Library
+- Use $image['url'] for image URLs
+
+❌ REPEATER NOT WORKING?
+- Use have_rows() and while loop
+- Check sub-field names match exactly
+- Verify repeater field location rules
+
+❌ CONTENT NOT UPDATING?
+- Save field group after changes
+- Clear cache
+- Check field names match in template code
+
+===========================================
+BACKUP WARNING
+===========================================
+
+⚠️ ALWAYS BACKUP YOUR WEBSITE BEFORE:
+- Installing plugins
+- Modifying template files  
+- Adding custom fields
+- Making database changes
+
+===========================================
+SUPPORT
+===========================================
+
+📖 DOCUMENTATION:
+- ACF Plugin Documentation
+- WordPress Codex
+- Property Theme Developer Guide
+
+💬 HELP:
+- WordPress Support Forums
+- ACF Community Forums
+- Theme Developer Support
+
+===========================================
+LAST UPDATED: January 2025
+===========================================

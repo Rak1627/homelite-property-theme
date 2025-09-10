@@ -1,0 +1,20 @@
+/*
+Theme Name: Property Theme
+Description: A professional WordPress theme for real estate and property websites. Features responsive design, custom post types for properties, and ACF integration.
+Version: 1.0.0
+Author: Homelite Development Team
+Text Domain: propertytheme
+Domain Path: /languages
+Requires at least: 5.0
+Tested up to: 6.4
+Requires PHP: 7.4
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+This theme is designed specifically for property and real estate websites,
+featuring custom styling, mobile responsiveness, and integration with
+Advanced Custom Fields for flexible content management.
+*/
+
+/* All styles are loaded from custom.css */
+@import url('custom.css');
