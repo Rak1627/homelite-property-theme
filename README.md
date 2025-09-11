@@ -79,11 +79,35 @@ Main theme colors can be modified in `custom.css`:
 ## 🔧 Development
 
 ### Local Development
-1. Install XAMPP/WAMP
-2. Clone this repository
-3. Setup WordPress database
-4. Configure `wp-config.php`
-5. Install ACF plugin
+1. **Install XAMPP/WAMP**
+   - Download and install XAMPP/WAMP
+   - Start Apache and MySQL services
+
+2. **Setup Database**
+   - Open phpMyAdmin (http://localhost/phpmyadmin)
+   - Create new database (e.g., `homelite_properties`)
+   - Note database name, username (root), password (blank/your password)
+
+3. **Install WordPress**
+   - Download WordPress from wordpress.org
+   - Extract to your web directory (e.g., `C:\xampp\htdocs\propertysite`)
+   - Run installation: http://localhost/propertysite
+   - Complete WordPress installation with database details
+
+4. **Clone/Add Theme**
+   - Clone this repository OR
+   - Download and extract theme to `wp-content/themes/propertytheme/`
+
+5. **Configure Theme**
+   - Login to WordPress admin
+   - Install & activate "Advanced Custom Fields (ACF)" plugin
+   - Activate "Property Theme" from Appearance → Themes
+   - Follow `ACF_FIELDS_GUIDE.txt` to setup all dynamic fields
+
+6. **Final Setup**
+   - Go to Settings → Permalinks → Save (to refresh rewrite rules)
+   - Add sample content using ACF fields guide
+   - Your property website is ready!
 
 ### Git Workflow
 ```bash
